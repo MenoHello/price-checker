@@ -239,4 +239,47 @@ function render(){
  });
 }
 search.addEventListener("input",render);category.addEventListener("change",render);render();
-</script></body></html>
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector(".wrap");
+  if (!wrap) return;
+
+  function reportHeight() {
+    var styles = window.getComputedStyle(document.body);
+    var paddingTop = parseFloat(styles.paddingTop) || 0;
+    var paddingBottom = parseFloat(styles.paddingBottom) || 0;
+    var height = Math.ceil(wrap.getBoundingClientRect().height + paddingTop + paddingBottom);
+
+    window.parent.postMessage({
+      type: "menohello-embed-height",
+      height: height
+    }, "https://www.menohello.com");
+  }
+
+  reportHeight();
+
+  if ("ResizeObserver" in window) {
+    var resizeObserver = new ResizeObserver(reportHeight);
+    resizeObserver.observe(wrap);
+  }
+
+  if ("MutationObserver" in window) {
+    var mutationObserver = new MutationObserver(reportHeight);
+    mutationObserver.observe(wrap, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      characterData: true
+    });
+  }
+
+  window.addEventListener("load", reportHeight);
+  window.addEventListener("resize", reportHeight);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(reportHeight);
+  }
+})();
+</script>
+</body></html>
