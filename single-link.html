@@ -1,0 +1,760 @@
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .price-table-container {
+            width: 95%;
+            margin: 0 auto;
+            background-color: #ffe9e5;
+            border-radius: 16px;
+            padding: 10px;
+            
+        }
+        
+        .table-header {
+            margin-bottom: 30px;
+        }
+        
+        .table-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        
+        .table-subtitle {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        
+        .last-updated {
+            font-size: 14px;
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .filter-section {
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            border-color: #c63d50;
+            color: #2c3e50;
+        }
+        
+        .filter-btn.active {
+            background: #c63d50;
+            color: white;
+            border-color: #c63d50;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #ffa798;
+        }
+        
+        .price-table-wrapper {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        
+        .price-table {
+            width: 85%;
+            border-collapse: collapse;
+        }
+        
+        .price-table thead {
+            background: #ffa798;
+            color: white;
+        }
+        
+        .price-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .price-table tbody tr {
+            border-bottom: 1px solid #ecf0f1;
+            transition: background-color 0.2s ease;
+        }
+        
+        .price-table tbody tr:hover {
+            background-color: #ffecec;
+        }
+        
+        .price-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        
+   
+       
+      /* This forces the table to respect the widths below */
+#hrt-price-table {
+    table-layout: fixed !important; 
+    width: 100% !important;
+}
+ /* Use the ID to ensure these widths override any other table styles */
+#hrt-price-table .col-med    { width: 25%; } /* Fixed pixel width often fixes 'super wide' issues */
+#hrt-price-table .col-type   { width: 15%; }
+#hrt-price-table .col-ret   { width: 20%; }
+#hrt-price-table .col-price  { width: 20%; }
+#hrt-price-table .col-source { width: 20%; }
+
+/* Ensure text wraps instead of forcing the column to grow */
+#hrt-price-table td {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal !important;
+}
+      
+        .medication-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .medication-type {
+            font-size: 12px;
+            color: #686c6c;
+            display: block;
+            margin-top: 4px;
+        }
+        
+        .price-retail {
+            color: #c0392b;
+            font-weight: 600;
+        }
+        
+        .price-strikethrough {
+            text-decoration: line-through;
+            opacity: 0.6;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .price-best {
+            color: #196f3d;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .savings-badge {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .source-link:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .source-icon {
+            font-size: 16px;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-pills {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .badge-patches {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+        
+        .badge-creams {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .badge-combination {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .badge-vaginal {
+            background: #fff3e0;
+            color: #8a3100;
+        }
+        
+        .info-note {
+            margin-top: 24px;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #ffa798;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .info-note strong {
+            color: #2c3e50;
+        }
+    
+       @media (max-width: 1024px) {
+            .price-table-container {
+                padding: 24px 0px;
+            }
+            
+            .table-title {
+                font-size: 24px;
+            }
+            
+            .price-table {
+                font-size: 13px;
+            }
+            
+            .price-table th,
+            .price-table td {
+                padding: 12px 8px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .price-table-wrapper {
+                overflow-x: auto;
+            }
+            
+            .price-table {
+                min-width: 800px;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+       
+    </style>
+
+<body>
+    <div class="price-table-container">
+        <div class="table-header">
+            <h2 class="table-title">Current HRT Price Snapshots</h2>
+            <p class="table-subtitle">Compare prices across discount programs and pharmacies</p>
+            <p class="last-updated"></p>
+        </div>
+        
+        <div class="filter-section">
+            <span class="filter-label">Filter by type:</span>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Medications</button>
+                <button class="filter-btn" data-filter="pills">Pills</button>
+                <button class="filter-btn" data-filter="patches">Patches</button>
+                <button class="filter-btn" data-filter="creams">Creams/Gels</button>
+                <button class="filter-btn" data-filter="combination">Combination</button>
+                <button class="filter-btn" data-filter="vaginal">Vaginal</button>
+            </div>
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" aria-label="Search medication names" placeholder="Search medication names...">
+            </div>
+        </div>
+        
+        <div class="price-table-wrapper">
+           
+      <table id="hrt-price-table" class="price-table">          
+              <thead>
+    <tr>
+        <th class="col-med">Medication Name</th>
+        <th class="col-type">Type</th>
+        <th class="col-ret">Typical Retail Price</th>
+        <th class="col-price">Best Coupon Price (2026)</th>
+        <th class="col-source">Lowest Source</th>
+    </tr>
+</thead>
+            
+                <tbody id="priceTableBody">
+                    <!-- Estrogen Pills -->
+                    <tr data-category="pills">
+                        <td>
+                            <div class="medication-name">Estradiol (Generic)</div>
+                            <span class="medication-type">1mg or 2mg tablets</span>
+                        </td>
+                        <td><span class="category-badge badge-pills">Pills</span></td>
+                        <td>
+                            <span class="price-strikethrough">$200-300/month</span>
+                            <span class="price-retail">$10-50/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$5-15/month</span><br>
+                            <span class="savings-badge">Save up to 90%</span>
+                        </td>
+                        <td><a href="https://perks.optum.com/drug/estradiol" class="source-link" target="_blank"><span class="source-icon">🟠</span> Optum Perks</a></td>
+                    </tr>
+                    
+                    <tr data-category="pills">
+                        <td>
+                            <div class="medication-name">Estrace</div>
+                            <span class="medication-type">Estradiol tablets</span>
+                        </td>
+                        <td><span class="category-badge badge-pills">Pills</span></td>
+                        <td>
+                            <span class="price-retail">$200-300/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$160-180/month</span><br>
+                            <span class="savings-badge">Save up to 45%</span>
+                        </td>
+                        <td><a href="https://www.buzzrx.com/drug/estrace/coupon?drug=estrace&form=tablet&dosage=1-mg&quantity=30" class="source-link" target="_blank"><span class="source-icon">🐝</span> BuzzRx</a></td>
+                    </tr>
+                    
+                    <tr data-category="pills">
+                        <td>
+                            <div class="medication-name">Premarin</div>
+                            <span class="medication-type">Conjugated estrogens</span>
+                        </td>
+                        <td><span class="category-badge badge-pills">Pills</span></td>
+                        <td>
+                            <span class="price-retail">$250-280/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$80-200/month</span><br>
+                            <span class="savings-badge">Save up to 70%</span>
+                        </td>
+                        <td><a href="https://www.singlecare.com/prescription/premarin?q=Premarin%20(Estrogens%20Conjugated)&isHomeSearch=false" class="source-link" target="_blank"><span class="source-icon">💳</span> SingleCare</a></td>
+                    </tr>
+                    
+                    <!-- Estrogen Patches -->
+                    <tr data-category="patches">
+                        <td>
+                            <div class="medication-name">Estradiol Patches (Generic)</div>
+                            <span class="medication-type">Twice weekly or weekly</span>
+                        </td>
+                        <td><span class="category-badge badge-patches">Patches</span></td>
+                        <td>
+                            <span class="price-strikethrough">$210-350/month</span>
+                            <span class="price-retail">$180-250/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$35-65/month</span><br>
+                            <span class="savings-badge">Save up to 86%</span>
+                        </td>
+                        <td><a href="https://www.goodrx.com/estradiol-transdermal" class="source-link" target="_blank"><span class="source-icon">🏷️</span> GoodRx</a></td>
+                    </tr>
+                    
+                    <tr data-category="patches">
+                        <td>
+                            <div class="medication-name">Vivelle-Dot</div>
+                            <span class="medication-type">Brand estradiol patch</span>
+                        </td>
+                        <td><span class="category-badge badge-patches">Patches</span></td>
+                        <td>
+                            <span class="price-retail">$210-300/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$20-70/month</span><br>
+                            <span class="savings-badge">Save up to 90%</span>
+                        </td>
+                        <td><a href="https://www.buzzrx.com/drug/vivelle-dot/coupon" class="source-link" target="_blank"><span class="source-icon"> 🐝 </span> BuzzRx</a></td>
+                    </tr>
+                    
+                    <tr data-category="patches">
+                        <td>
+                            <div class="medication-name">Climara</div>
+                            <span class="medication-type">Weekly estradiol patch</span>
+                        </td>
+                        <td><span class="category-badge badge-patches">Patches</span></td>
+                        <td>
+                            <span class="price-retail">$220-350/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$25-40/month</span><br>
+                            <span class="savings-badge">Save up to 90%</span>
+                        </td>
+                        <td><a href="https://hellohippo.com/climara" class="source-link" target="_blank"><span class="source-icon">🟩</span> Hippo</a></td>
+                    </tr>
+                    
+                    <!-- Creams and Gels -->
+                    
+                    <tr data-category="creams">
+                        <td>
+                            <div class="medication-name">Topical Gels (Generic)</div>
+                            <span class="medication-type">Estradiol gel packets</span>
+                        </td>
+                        <td><span class="category-badge badge-creams">Gel</span></td>
+                        <td>
+                            <span class="price-strikethrough">$200-510/month</span>
+                            <span class="price-retail">$70-350/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$40-120/month</span><br>
+                            <span class="savings-badge">Save up to 86%</span>
+                        </td>
+                        <td><a href="https://hellohippo.com/estradiol" class="source-link" target="_blank"><span class="source-icon">🟩</span> Hippo</a></td>
+                    </tr>
+                    
+                    <tr data-category="creams">
+                        <td>
+                            <div class="medication-name">EstroGel</div>
+                            <span class="medication-type">Estradiol gel pump</span>
+                        </td>
+                        <td><span class="category-badge badge-creams">Gel</span></td>
+                        <td>
+                            <span class="price-retail">$260-510/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$160-190/month</span><br>
+                            <span class="savings-badge">Save up to 68%</span>
+                        </td>
+                        <td><a href="https://www.buzzrx.com/drug/estradiol/coupon?drug=estrogel&form=bottle-of-gel-in-metered-dose-pump&dosage=37.5g-of-1.25-gram%2Factuation-%280.06-percentage%29&quantity=1" class="source-link" target="_blank"><span class="source-icon">🐝</span> BuzzRx</a></td>
+                    </tr>
+                    
+                    <tr data-category="creams">
+                        <td>
+                            <div class="medication-name">Divigel</div>
+                            <span class="medication-type">Estradiol gel packets</span>
+                        </td>
+                        <td><span class="category-badge badge-creams">Gel</span></td>
+                        <td>
+                            <span class="price-retail">$200-300/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$110-190/month</span><br>
+                            <span class="savings-badge">Save up to 63%</span>
+                        </td>
+                        <td><a href="https://www.buzzrx.com/drug/estradiol/coupon?drug=divigel&form=packet-of-gel-in-packet&dosage=1g-of-1-mg%2Fgram-%280.1-percentage%29&quantity=30" class="source-link" target="_blank"><span class="source-icon">🐝</span> BuzzRx</a></td>
+                    </tr>
+                    
+                      
+                    
+                    <!-- Combination Products -->
+                    <tr data-category="combination">
+                        <td>
+                            <div class="medication-name">Bijuva</div>
+                            <span class="medication-type">Estradiol + progesterone capsules</span>
+                        </td>
+                        <td><span class="category-badge badge-combination">Combination</span></td>
+                        <td>
+                            <span class="price-retail">$300-450/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$85-230/month</span><br>
+                            <span class="savings-badge">Save up to 81%</span>
+                        </td>
+                        <td><a href="https://www.goodrx.com/bijuva" class="source-link" target="_blank"><span class="source-icon">🏷️</span> GoodRx</a></td>
+                    </tr>
+                    
+                    <tr data-category="combination">
+                        <td>
+                            <div class="medication-name">CombiPatch</div>
+                            <span class="medication-type">Estradiol + norethindrone patch</span>
+                        </td>
+                        <td><span class="category-badge badge-combination">Combination</span></td>
+                        <td>
+                            <span class="price-retail">$310-400/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$250-300/month</span><br>
+                            <span class="savings-badge">Save up to 37%</span>
+                        </td>
+                        <td><a href="https://www.buzzrx.com/combipatch/coupon" class="source-link" target="_blank"><span class="source-icon">🐝</span> BuzzRx</a></td>
+                    </tr>
+                    
+                    <tr data-category="combination">
+                        <td>
+                            <div class="medication-name">Climara Pro</div>
+                            <span class="medication-type">Estradiol + levonorgestrel patch</span>
+                        </td>
+                        <td><span class="category-badge badge-combination">Combination</span></td>
+                        <td>
+                            <span class="price-retail">$310-450/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$240-290/month</span><br>
+                            <span class="savings-badge">Save up to 47%</span>
+                        </td>
+                        <td><a href="https://perks.optum.com/drug/climara-pro" class="source-link" target="_blank"><span class="source-icon">🟠</span> Optum Perks</a></td>
+                    </tr>
+                    
+                    <tr data-category="combination pills">
+                        <td>
+                            <div class="medication-name">Activella</div>
+                            <span class="medication-type">Estradiol + norethindrone tablets</span>
+                        </td>
+                        <td><span class="category-badge badge-combination">Combination</span></td>
+                        <td>
+                            <span class="price-retail">$300-400/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$32-295/month</span><br>
+                            <span class="savings-badge">Save up to 90%</span>
+                        </td>
+                        <td><a href="https://perks.optum.com/drug/activella?brand=activella&form=Tablet&dosage=28%3A+of+1-0.5mg%3A28+of+1-0.5mg&quantity=28" class="source-link" target="_blank"><span class="source-icon">🟠</span> Optum Perks</a></td>
+                    </tr>
+                    
+                    <tr data-category="combination pills">
+                        <td>
+                            <div class="medication-name">Prempro</div>
+                            <span class="medication-type">Conjugated estrogens + medroxyprogesterone</span>
+                        </td>
+                        <td><span class="category-badge badge-combination">Combination</span></td>
+                        <td>
+                            <span class="price-retail">$200-350/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$100-140/month</span><br>
+                            <span class="savings-badge">Save up to 70%</span>
+                        </td>
+                        <td><a href="https://www.goodrx.com/prempro" class="source-link" target="_blank"><span class="source-icon">🏷️</span> GoodRx</a></td>
+                    </tr>
+                    
+                    <!-- Progesterone Only -->
+                    <tr data-category="pills">
+                        <td>
+                            <div class="medication-name">Progesterone (Generic)</div>
+                            <span class="medication-type">Micronized progesterone capsules</span>
+                        </td>
+                        <td><span class="category-badge badge-pills">Pills</span></td>
+                        <td>
+                             <span class="price-strikethrough">$485-530/month</span>
+                            <span class="price-retail">$80-150/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$15-35/month</span><br>
+                            <span class="savings-badge">Save up to 81%</span>
+                        </td>
+                        <td><a href="https://costplusdrugs.com" class="source-link" target="_blank"><span class="source-icon">💊</span> Cost Plus Drugs</a></td>
+                    </tr>
+                    
+                    <tr data-category="pills">
+                        <td>
+                            <div class="medication-name">Prometrium</div>
+                            <span class="medication-type">Brand progesterone capsules</span>
+                        </td>
+                        <td><span class="category-badge badge-pills">Pills</span></td>
+                        <td>
+                            <span class="price-retail">$485-530/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$335-450/month</span><br>
+                            <span class="savings-badge">Save up to 37%</span>
+                        </td>
+                        <td><a href="https://www.goodrx.com/progesterone?label_override=prometrium&form=capsule&dosage=100mg&quantity=30&drugId=1439&offerId=djA6MTQzOToxOjMwOjM1LjA1NiwtODAuODE5" class="source-link" target="_blank"><span class="source-icon">🏷️</span> GoodRx</a></td>
+                    </tr>
+                    
+                    <!-- Vaginal Estrogen -->
+                    <tr data-category="vaginal">
+                        <td>
+                            <div class="medication-name">Estradiol Cream (Generic)</div>
+                            <span class="medication-type">Estradiol vaginal cream</span>
+                        </td>
+                        <td><span class="category-badge badge-vaginal">Vaginal</span></td>
+                        <td>
+                            <span class="price-strikethrough">$190-450/month</span>
+                            <span class="price-retail">$110-290/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$20-80/month</span><br>
+                            <span class="savings-badge">Save up to 90%</span>
+                        </td>
+                        <td><a href="https://www.costplusdrugs.com/medications/estradiol-0_01-tubeofcream42_5g/" class="source-link" target="_blank"><span class="source-icon">💊</span> Cost Plus Drugs</a></td>
+                    </tr>
+                    
+                        <tr data-category="vaginal">
+                        <td>
+                            <div class="medication-name">Vagifem</div>
+                            <span class="medication-type">Estradiol vaginal tablets</span>
+                        </td>
+                        <td><span class="category-badge badge-vaginal">Vaginal</span></td>
+                        <td>
+                            <span class="price-retail">$200-280/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$140-190/month</span><br>
+                            <span class="savings-badge">Save up to 50%</span>
+                        </td>
+                        <td><a href="https://www.singlecare.com/prescription/vagifem?q=Vagifem%20(Estradiol)&isHomeSearch=false" class="source-link" target="_blank"><span class="source-icon">💳</span> SingleCare</a></td>
+                    </tr>
+                    
+                    <tr data-category="vaginal">
+                        <td>
+                            <div class="medication-name">Yuvafem</div>
+                            <span class="medication-type">Generic vaginal estradiol tablets</span>
+                        </td>
+                        <td><span class="category-badge badge-vaginal">Vaginal</span></td>
+                        <td>
+                            <span class="price-retail">$190-200/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$45-75/month</span><br>
+                            <span class="savings-badge">Save up to 78%</span>
+                        </td>
+                        <td><a href="https://www.singlecare.com/prescription/yuvafem" class="source-link" target="_blank"><span class="source-icon">💳</span> SingleCare</a></td>
+                    </tr>
+                    
+                    <tr data-category="vaginal creams">
+                        <td>
+                            <div class="medication-name">Estrace Vaginal Cream</div>
+                            <span class="medication-type">Estradiol vaginal cream</span>
+                        </td>
+                        <td><span class="category-badge badge-vaginal">Vaginal</span></td>
+                        <td>
+                            <span class="price-retail">$400-450/tube</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$340-380/tube</span><br>
+                            <span class="savings-badge">Save up to 24%</span>
+                        </td>
+                        <td><a href="https://hellohippo.com/estrace" class="source-link" target="_blank"><span class="source-icon">🟩</span> Hippo</a></td>
+                    </tr>
+                    
+                    <tr data-category="vaginal">
+                        <td>
+                            <div class="medication-name">Imvexxy</div>
+                            <span class="medication-type">Low-dose vaginal estradiol inserts</span>
+                        </td>
+                        <td><span class="category-badge badge-vaginal">Vaginal</span></td>
+                        <td>
+                            <span class="price-retail">$250-300/month</span>
+                        </td>
+                        <td>
+                            <span class="price-best">$85-180/month</span><br>
+                            <span class="savings-badge">Save up to 72%</span>
+                        </td>
+                        <td><a href="https://www.goodrx.com/imvexxy?offerId=djA6NDMzNTk6MjoxOjM1LjA1NiwtODAuODE5" class="source-link" target="_blank"><span class="source-icon">🏷️</span> GoodRx</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="info-note">
+            <strong>💡 Important Notes:</strong> Prices shown are estimates based on January 2026 data and vary by location, pharmacy, dosage, and quantity. Always check current prices at the source links before purchasing. Coupon prices typically require no insurance and can often beat insurance copays. For manufacturer copay cards and patient assistance programs, see the detailed sections below.
+        </div>
+    </div>
+    
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const tableRows = document.querySelectorAll('#priceTableBody tr');
+        const searchInput = document.getElementById('searchInput');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.dataset.filter;
+                
+                // Filter rows
+                tableRows.forEach(row => {
+                    const category = row.dataset.category;
+                    if (filter === 'all' || category.includes(filter)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            tableRows.forEach(row => {
+                const medicationName = row.querySelector('.medication-name').textContent.toLowerCase();
+                const medicationType = row.querySelector('.medication-type').textContent.toLowerCase();
+                
+                if (medicationName.includes(searchTerm) || medicationType.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Reset filter buttons when searching
+            if (searchTerm !== '') {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+            }
+        });
+    </script>
+</body>
